@@ -77,3 +77,6 @@ credentials.json
 *.swp
 .DS_Store
 Thumbs.db
+
+# sample IDs
+ctpred_ag/genotype*/sample_batches.tsv
