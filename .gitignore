@@ -1,0 +1,50 @@
+# third-party clone with its own git history
+scPrediXcan/
+
+# reference genome and large input matrices
+data/ref/
+data/scprediXcan_ref/Gene_epigenomics_v0.csv
+
+# generated feature matrices
+*.npz
+
+# job logs
+**/logs/
+*.log
+slurm-*.out
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Quarto
+.quarto/
+**/.quarto/
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+
+# editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
