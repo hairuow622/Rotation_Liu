@@ -8,6 +8,35 @@ data/scprediXcan_ref/Gene_epigenomics_v0.csv
 # generated feature matrices
 *.npz
 
+# trained model weights
+*.pt
+
+# individual-level genotypes (controlled access) and processing intermediates
+*.vcf
+*.vcf.gz
+*.csi
+*.tbi
+ctpred_ag/genotype*/work/
+
+# PredictDB: third-party pipeline clone, large inputs, nextflow runs and outputs
+ctpred_ag/predictdb/PredictDb-nextflow/
+ctpred_ag/predictdb/inputs/*
+!ctpred_ag/predictdb/inputs/expr_summary.tsv
+ctpred_ag/predictdb/runs/
+ctpred_ag/predictdb/results/
+.nextflow/
+.nextflow.log*
+work/
+
+# per-individual predictions, observed expression and covariates (keep summaries)
+ctpred_ag/results/personal*/**/pred_*.tsv
+ctpred_ag/results/personal*/**/per_gene.tsv
+ctpred_ag/results/personal*/observed/*
+!ctpred_ag/results/personal*/observed/observed_summary.tsv
+
+# local editor workspace
+*.code-workspace
+
 # job logs
 **/logs/
 *.log

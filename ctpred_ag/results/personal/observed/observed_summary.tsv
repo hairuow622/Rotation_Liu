@@ -1,0 +1,12 @@
+celltype	n_individuals	n_genes
+B	256	99
+NK	258	97
+PB	214	44
+Progen	217	36
+Prolif	257	77
+T4	258	103
+T8	258	102
+cDC	256	81
+cM	258	103
+ncM	258	87
+pDC	256	50
