@@ -124,6 +124,14 @@ ctPred 只在参考基因组上训练过，从没见过测试染色体上的基�
 
 如果模型完全没有预测能力，p < 0.05 的比例应该在 5% 左右。两组都约为 9% 到 10%，说明都能预测出一部分个体间的表达差异，但信号很弱。
 
+![图 1](ctpred_ag/figures/stage2_main/fig1_qq_ctpred.png)
+
+**图 1** ctPred 跨个体相关 p 值的 QQ 图（11 个细胞类型合并）。灰色带是零假设下的 95% 区间。两组都明显偏离零假设；在中等强度区间（期望 −log10 p 约 1 到 2.5），AlphaGenome 略高，这是 m1 和 p < 0.05 个数提升的来源。最强的少数关联（尾部）反而是 Enformer 更显著。
+
+![图 2](ctpred_ag/figures/stage2_main/fig2_scatter_ctpred.png)
+
+**图 2** 同一个“基因 × 细胞类型”上两组 −log10 p 的配对散点（坐标轴为 symlog，红色虚线为 p = 0.05）。两组的 Spearman ρ 只有 0.38；p < 0.05 的组合中，只有 AlphaGenome 显著的 693 个，只有 Enformer 显著的 608 个，两组都显著的 620 个，说明两种模型抓到的信号重叠有限。
+
 ### 5.2 分细胞类型
 
 | 细胞类型 | 检验数（Enf / AG） | π1（Enf / AG） | m1（Enf / AG） | p < 0.05 的个数（Enf / AG） | Wilcoxon p |
@@ -143,6 +151,10 @@ ctPred 只在参考基因组上训练过，从没见过测试染色体上的基�
 - 11 个细胞类型中，AlphaGenome 的 m1 有 8 个更高、2 个持平（Progen、pDC 两组都是 0），只有 PB 是 Enformer 更高。三个达到显著的细胞类型（B、T4、T8）都是 AlphaGenome 更好；没有哪个细胞类型是 Enformer 显著更好。
 - 信号主要来自细胞数多、表达稳定的细胞类型：cM、T4、B、T8、ncM。PB、Progen、pDC 两组的 π1 都接近 0。
 
+![图 3](ctpred_ag/figures/stage2_main/fig3_celltype_delta_ctpred.png)
+
+**图 3** ctPred 各细胞类型的 m1 差值（AlphaGenome − Enformer）及基因 bootstrap 95% 置信区间。星号表示配对 Wilcoxon 检验显著（* p < 0.05，** p < 0.01）。大部分点在 0 以上，但所有置信区间都跨过 0。
+
 ### 5.3 按祖先分组
 
 | 子集 | m1（Enf / AG） | m1 差值（95% CI） | Wilcoxon p |
@@ -152,6 +164,10 @@ ctPred 只在参考基因组上训练过，从没见过测试染色体上的基�
 | 亚裔 105 人 | 1,008 / 1,082 | +108（−186 到 380） | 0.029 |
 
 两个祖先子集里也都是 AlphaGenome 略高，方向和全体一致。
+
+![图 4](ctpred_ag/figures/stage2_main/fig4_ancestry_ctpred.png)
+
+**图 4** ctPred 按祖先分组的 m1。柱上方是 m1 差值、95% 置信区间和 Wilcoxon p。这里的 m1 只用两组都能检验的组合计算，所以全体的数值（1,095 / 1,255）和 5.1 表中略有不同。
 
 ### 5.4 l-ctPred：线性化本身的效果
 
@@ -165,6 +181,10 @@ ctPred 只在参考基因组上训练过，从没见过测试染色体上的基�
 - 全部基因都通过 PredictDb 的默认筛选（交叉验证相关 > 0.1 且 p < 0.05）。两种方法的线性化都很好，高于原文报告的中位数 0.83。
 - Enformer 略高，可能是因为它的输入窗口更大（393 kb 对 131 kb），能用到的 SNP 更多，预测也更平滑。
 
+![图 5](ctpred_ag/figures/stage2_main/fig5_lctpred_agreement.png)
+
+**图 5** 在 258 名 SLE 个体中，每个“基因 × 细胞类型”上 l-ctPred 和 ctPred 预测的相关分布（纵轴为对数刻度）。两种方法的分布几乎重合，绝大多数组合的相关在 0.9 以上。
+
 ### 5.5 l-ctPred：和观测表达的跨个体相关
 
 | 指标（11 个细胞类型合并） | ctPred Enformer | ctPred AlphaGenome | l-ctPred Enformer | l-ctPred AlphaGenome |
@@ -173,6 +193,14 @@ ctPred 只在参考基因组上训练过，从没见过测试染色体上的基�
 | π1 | 0.082 | 0.094 | 0.075 | 0.086 |
 | m1 | 1,090 | 1,256 | 993 | 1,149 |
 | p < 0.05 的个数 | 1,228 | 1,313 | 1,209 | 1,284 |
+
+![图 6](ctpred_ag/figures/stage2_main/fig6_overall_ctpred_vs_lctpred.png)
+
+**图 6** ctPred 和 l-ctPred 的总体 m1（实心）和 p < 0.05 个数（斜线），11 个细胞类型合并。虚线是零假设下预期的 p < 0.05 个数（检验数的 5%）。线性化后两组的 m1 都下降约 9%，AlphaGenome 的优势保留。
+
+![图 7](ctpred_ag/figures/stage2_main/fig7_qq_ctpred_vs_lctpred.png)
+
+**图 7** ctPred（实线）和 l-ctPred（虚线）的 QQ 图。在中等强度区间四条线几乎重合，l-ctPred 主要在尾部（最强的少数关联）低于 ctPred；两种序列模型的相对位置不变。
 
 l-ctPred 两组的配对比较（AlphaGenome − Enformer，13,291 对）：
 
@@ -199,7 +227,15 @@ l-ctPred 两组的配对比较（AlphaGenome − Enformer，13,291 对）：
 | ncM | 1,293 / 1,293 | 0.09 / 0.11 | 117 / 137 | 148 / 135 | 0.84 |
 | pDC | 1,006 / 1,006 | 0 / 0 | 0 / 0 | 62 / 53 | 0.14 |
 
+![图 8](ctpred_ag/figures/stage2_main/fig8_celltype_delta_both.png)
+
+**图 8** ctPred（蓝）和 l-ctPred（橙）各细胞类型的 m1 差值（AlphaGenome − Enformer）及 95% 置信区间，星号含义同图 3。两种方法在大多数细胞类型上方向一致；l-ctPred 中 PB 和 cM 的点估计为负（Enformer 更高），但置信区间都跨过 0。
+
 按祖先分组：亚裔 m1 为 897 对 1,085（Wilcoxon p = 0.012），欧洲裔为 741 对 749（p = 0.33）。
+
+![图 9](ctpred_ag/figures/stage2_main/fig9_ancestry_lctpred.png)
+
+**图 9** l-ctPred 按祖先分组的 m1。AlphaGenome 的优势主要来自亚裔，欧洲裔中两组几乎一样。
 
 - 线性化后两组的 m1 都比 ctPred 下降约 9%（Enformer 1,090 → 993，AlphaGenome 1,256 → 1,149），损失幅度相近。
 - AlphaGenome 的优势在线性化后仍然存在，方向和 ctPred 一致：m1 差值仍不显著，但 p < 0.05 个数的差值和 Wilcoxon 检验显著。显著的细胞类型是 B 和 T8，都是 AlphaGenome 更好。
